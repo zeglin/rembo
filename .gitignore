@@ -1,0 +1,17 @@
+# Private: infrastructure details and credentials (never commit)
+private/
+/*.txt
+*.secret
+.env
+.env.*
+
+# Build and dependencies
+node_modules/
+dist/
+coverage/
+*.tgz
+
+# Local portable toolchain (development only)
+.tools/
+rembo-hub-data/
+packages/*/LICENSE

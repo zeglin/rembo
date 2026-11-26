@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rembo: one memory for every Claude Code session</title>
+<meta name="description" content="rembo syncs what Claude Code learns about your work between all your machines and project folders. Open source, encrypted on your machine, synced through a small server you run yourself.">
+<link rel="canonical" href="https://rembo.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rembo.dev/">
+<meta property="og:title" content="rembo: one memory for every Claude Code session">
+<meta property="og:description" content="Syncs what Claude Code learns about your work between your machines and project folders. Open source, end-to-end encrypted, self-hosted.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="rembo, home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="20" height="4" rx="2" fill="currentColor"/><rect x="6" y="9" width="15" height="4" rx="2" fill="currentColor"/><rect x="11" y="15" width="10" height="4" rx="2" fill="#7d9330"/></svg>
+      rembo
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn" href="https://github.com/zeglin/rembo">GitHub</a>
+      <a class="btn primary" href="#install">Install</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="band hero">
+  <div class="sheet">
+    <div class="hero-text">
+      <a class="pill" href="#faq-status">0.1.0 pre-release, MIT license</a>
+      <h1>One memory for every Claude Code session.</h1>
+      <p class="hero-sub">rembo syncs what Claude Code learns about your work between all your machines and project folders. It's encrypted on your machine and goes through a small server you run yourself.</p>
+      <div class="hero-cta">
+        <a class="btn primary lg" href="#install">Install rembo</a>
+        <a class="btn lg" href="https://github.com/zeglin/rembo">View on GitHub</a>
+      </div>
+      <p class="hero-cmd"><code>npm install -g rembo</code> <a href="#install">You need a hub first.</a></p>
+    </div>
+
+    <div class="stage-wrap dots">
+      <figure class="stage" aria-label="Something said in a session on a laptop comes back in a session on another machine. The hub between them holds only ciphertext.">
+        <div class="pane">
+          <div class="pane-h"><span><b>laptop</b>&ensp;~/work/shop-api</span><span>Monday</span></div>
+          <div class="pane-b">
+            <p class="you">staging moved to the build server. deploy it with make deploy-staging from now on, no more pushing by hand</p>
+            <p class="claude seq s0">Noted. I'll use make deploy-staging for staging.</p>
+            <span class="toast seq s1">Auto-remembered: Staging deploys run with make deploy-staging</span>
+            <div class="mode">💪 Rembo: Rembo Mode On · <span class="ok">✓</span></div>
+          </div>
+        </div>
+        <div class="pane hub">
+          <div class="pane-h"><span><b>your hub</b></span><span>rembo-server</span></div>
+          <div class="pane-b">
+            <p><span>9f3a c07e 51b2 …</span><span>1,024 B</span></p>
+            <p><span>e1d4 0a9c 77f0 …</span><span>512 B</span></p>
+            <p><span>07bc 5e11 a3f8 …</span><span>512 B</span></p>
+            <p class="fresh seq s2"><span>c82e 91d7 3b06 …</span><span>1,024 B</span></p>
+            <div class="note">This is all the hub has. It can't read any of it.</div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="pane-h"><span><b>build-server</b>&ensp;/srv/shop-api</span><span>Tuesday</span></div>
+          <div class="pane-b">
+            <p class="you seq s3">ship this branch to staging</p>
+            <p class="claude seq s4">Staging goes out with <mark>make deploy-staging</mark>, not by hand (rembo 4be1c9…, from laptop, yesterday). Running it.</p>
+            <div class="mode">💪 Rembo: Rembo Mode On · <span class="ok">✓</span></div>
+          </div>
+        </div>
+      </figure>
+      <p class="stage-cap">rembo matches a repo by its git remote, so it doesn't matter that it sits in ~/work on one machine and /srv on the other. The status line is the real one, flexed arm and all.</p>
+    </div>
+
+    <div class="cells c4 facts">
+      <div><b>MIT license</b><span>All of it is on GitHub.</span></div>
+      <div><b>AES-256-GCM</b><span>Encrypted before it leaves your machine.</span></div>
+      <div><b>Your own hub</b><span>Node.js and one SQLite file on a server you control.</span></div>
+      <div><b>No dependencies</b><span>Nothing is pulled in at runtime, and there are no install scripts.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="sheet why">
+    <div class="why-head">
+      <span class="pill">Why</span>
+      <h2 class="h2">I got tired of telling Claude the same things.</h2>
+    </div>
+    <div class="why-body">
+      <p>I use Claude Code on a laptop and a few servers, in dozens of project folders. Every session in every one of them starts out knowing nothing. Which server the nightly job runs on. How staging gets deployed. I'd explain it again, or paste it into one more CLAUDE.md, and the session in the next folder over still had no idea.</p>
+      <p>Claude Code has its own memory, but it stays in one folder on one machine. And I wasn't going to sync this stuff through somebody else's service. These are notes about clients and servers, and I don't want them sitting readable on a machine I don't control.</p>
+      <p>So I wrote rembo. There's a plugin for Claude Code and a small server. The plugin keeps your notes on each machine and gives Claude the relevant ones when a session starts. The server passes encrypted blobs between your machines and has no way to read them.</p>
+      <p>I've been running my own work on it since mid-November 2026. That's about forty projects and more than 500 notes so far.</p>
+      <p class="sig">Wojciech Żeglin</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="sheet">
+    <div class="pad">
+      <span class="pill">How it works</span>
+      <h2 class="h2">Three things happen in the background.</h2>
+    </div>
+
+    <div class="row">
+      <div class="row-t">
+        <h3 class="h3">It takes notes</h3>
+        <p class="text">After each turn, rembo asks Haiku whether anything was just said that's worth keeping, like a deploy command or a decision you made. If so it writes one short note. When I tested it, a throwaway "pong" was skipped and a rule I'd stated was saved with a proper title and summary.</p>
+        <p class="text">The request goes to the provider your session already talks to. rembo doesn't send your conversation anywhere else. Claude can also save a note on purpose with the <code>remember</code> tool, and you can from the shell with <code>rembo remember</code>.</p>
+      </div>
+      <div class="row-m dots">
+        <div class="card">
+          <div class="card-h">~/.rembo/vaults/…/md/entries/2026/11/4be1c9….md</div>
+<pre>---
+<span class="k">type</span>: "decision"
+<span class="k">title</span>: "Staging deploys run with make deploy-staging"
+<span class="k">scope</span>: "project:shop-api"
+<span class="k">tags</span>: ["auto"]
+<span class="k">source</span>: {"origin":"remember","device":"laptop"}
+<span class="k">created</span>: "2026-11-23T16:42:10.118Z"
+---
+Staging lives on the build server. Deploy with
+`make deploy-staging`, never by hand.</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-t">
+        <h3 class="h3">New sessions get briefed</h3>
+        <p class="text">When you start <code>claude</code>, a hook hands it a briefing before you type anything. It covers the project you're in, the machine you're on, your preferences, and one line for each of your other projects. It's read from disk, so there's no waiting on the network. With 1,000 notes it takes about 136&nbsp;ms.</p>
+        <p class="text">The briefing is capped at 8,000 characters however much you've saved. When Claude needs more, it opens the project's page and then single notes. The three boxes show that path.</p>
+      </div>
+      <div class="row-m dots">
+        <div class="ladder">
+          <div class="card">
+            <div class="card-h">rembo read index</div>
+<pre>- projects/billing — Invoices and payment webhooks · 31 · laptop
+<span class="hit">- projects/shop-api — Order API for the web shop · 14 · laptop, build-server</span>
+- projects/acme-migration — Client: move to Postgres · 9 · home-pc</pre>
+          </div>
+          <div class="card">
+            <div class="card-h">rembo read projects/shop-api</div>
+<pre>- Staging server and how to reach it <span class="dim">(a03f7d…)</span>
+<span class="hit">- Staging deploys run with make deploy-staging <span class="dim">(4be1c9…)</span></span>
+- Order ids are ULIDs, never integers <span class="dim">(c55e02…)</span></pre>
+          </div>
+          <div class="card">
+            <div class="card-h">rembo read 4be1c9…</div>
+<pre>Staging lives on the build server. Deploy with
+`make deploy-staging`, never by hand.</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-t">
+        <h3 class="h3">Machines catch up with each other</h3>
+        <p class="text">Each machine has all the notes as markdown files in <code>~/.rembo</code>. That means everything works offline, and you can open them in an editor if you're curious. New notes wait in a queue until there's a connection.</p>
+        <p class="text">Notes are never edited in place. To fix one you write a new one that replaces it, so two machines can't conflict and there's no merge step. I test this with three clients doing 1,000 writes and deletes at once, and they end up identical.</p>
+        <p class="text">Sessions that are already running pick up new notes within about a minute.</p>
+      </div>
+      <div class="row-m dots">
+        <div class="net" role="img" aria-label="Three machines each keep a full plain copy and sync through one hub that holds ciphertext.">
+          <div class="node"><b>laptop</b><span>all notes, as markdown</span></div>
+          <div class="node"><b>build-server</b><span>all notes, as markdown</span></div>
+          <div class="node"><b>home-pc</b><span>offline, 3 notes queued</span></div>
+          <div class="wire"></div><div class="wire"></div><div class="wire"></div>
+          <div class="node hubnode"><b>your hub</b><span>append-only log of ciphertext</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cells c3">
+      <div>
+        <h3 class="h3">What Claude gets</h3>
+        <p class="text">Five tools: <code>search</code>, <code>read</code>, <code>list</code>, <code>remember</code>, <code>forget</code>. They come from a local MCP server inside the plugin.</p>
+      </div>
+      <div>
+        <h3 class="h3">What you get</h3>
+        <p class="text"><code>/rembo status</code>, <code>/rembo sync</code>, <code>/rembo search</code> and <code>/rembo forget</code>. They answer straight away and don't use a model turn.</p>
+      </div>
+      <div>
+        <h3 class="h3">Where a note applies</h3>
+        <p class="text">Everywhere (your preferences), in one project, or on one machine. A project doesn't have to be a repo. A client can be one too.</p>
+      </div>
+      <div>
+        <h3 class="h3">It won't store your secrets</h3>
+        <p class="text">Every note is checked for keys, tokens and passwords before it's written. There are 15 patterns plus an entropy check, and a note that trips one is refused. Write down where the secret is kept.</p>
+      </div>
+      <div>
+        <h3 class="h3">Turning it off</h3>
+        <p class="text"><code>/rembo off</code> silences it for the current session and <code>rembo off</code> makes that the default. If you only want the automatic note-taking gone, set <code>REMBO_AUTO=off</code>.</p>
+      </div>
+      <div>
+        <h3 class="h3">The CLI</h3>
+        <p class="text">Everything also works from the shell: <code>rembo search</code>, <code>rembo read</code>, <code>rembo doctor</code>. Add <code>--json</code> if a script is reading the output.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="security">
+  <div class="sheet">
+    <div class="pad">
+      <span class="pill">Security</span>
+      <h2 class="h2">The hub can't read your notes. <span class="tone">That goes for the one you run yourself, and it would go for one run by anybody else.</span></h2>
+    </div>
+
+    <div class="sec">
+      <ul class="sec-list">
+        <li>
+          <h3 class="h3">Encryption happens on your machine</h3>
+          <p class="text">AES-256-GCM, using Node's built-in crypto and nothing else. The title, tags and file paths are inside the encrypted part. Sizes are rounded up to 512-byte steps.</p>
+        </li>
+        <li>
+          <h3 class="h3">You hold the key</h3>
+          <p class="text">The vault key stays on your machines. The first machine prints a recovery key once. You need it to add another machine, and it never goes over the network.</p>
+        </li>
+        <li>
+          <h3 class="h3">Strangers don't get past the handshake</h3>
+          <p class="text">Every machine has its own certificate. Turn on mTLS and the hub drops anyone without one during the TLS handshake, before it reads any HTTP. So the port can stay open to any address, which matters for a laptop that moves between networks.</p>
+        </li>
+        <li>
+          <h3 class="h3">The hub can't quietly change things</h3>
+          <p class="text">Notes are immutable and authenticated. If the hub alters one, or swaps two around, your machines refuse it.</p>
+        </li>
+      </ul>
+      <div class="sec-side">
+        <div class="sees">
+          <h3>What the hub can see</h3>
+          <ul>
+            <li>The names of your devices</li>
+            <li>When each one syncs, and from which IP</li>
+            <li>How many notes there are and roughly how big</li>
+          </ul>
+        </div>
+        <div class="never">
+          <h3>What it can't</h3>
+          <ul>
+            <li>What any note says</li>
+            <li>Project names, tags, file paths</li>
+            <li>The vault key or the recovery key</li>
+            <li>Your account key and device tokens (it stores hashes)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="limits-head">
+      <h3 class="h3">Where the protection stops</h3>
+      <p class="text">Better you hear this from me than find out later. The long version is the <a href="https://github.com/zeglin/rembo/blob/main/docs/THREAT-MODEL.md">threat model</a>.</p>
+    </div>
+    <div class="cells c4">
+      <div><p class="text">Your model provider sees every note Claude reads, because by then it's part of the conversation.</p></div>
+      <div><p class="text">If someone gets into your machine, they get the notes. They're plain files and the key is right there.</p></div>
+      <div><p class="text">Lose the recovery key and all your machines, and the notes are gone. I can't reset anything for you.</p></div>
+      <div><p class="text">The secret check will miss things. Don't use rembo as a password manager.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="sheet">
+    <div class="pad">
+      <span class="pill">Install</span>
+      <h2 class="h2">Set up a hub once. <span class="tone">After that it's one command on each machine.</span></h2>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <div class="step-t">
+          <h3 class="h3">Set up the hub</h3>
+          <p class="text">Any Linux box with systemd will do, x64 or ARM. The script puts its own Node.js in <code>/opt/rembo</code>, creates a locked-down systemd service and schedules a daily backup. Have a look at it before you run it with sudo. <code>key create</code> prints the account key you'll need in step 2.</p>
+          <p class="text">Remember to open the port in your firewall. After all your machines are connected, run <code>sudo rembo-server mtls on</code> and restart the hub.</p>
+        </div>
+        <div class="step-c">
+          <div class="code">
+<pre><code><span class="c"># on the server</span>
+curl -fsSLO https://raw.githubusercontent.com/zeglin/rembo/main/scripts/install-hub.sh
+curl -fsSL https://registry.npmjs.org/rembo-server/-/rembo-server-0.1.0.tgz | tar xz
+sudo sh install-hub.sh &lt;public-address&gt; &lt;port&gt; package/dist/cli.js
+sudo rembo-server key create --url https://&lt;public-address&gt;:&lt;port&gt;</code></pre>
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-t">
+          <h3 class="h3">Connect your machines</h3>
+          <p class="text">Each one needs Node.js 22.12 or newer and Claude Code. On the first machine, setup creates the vault and prints the recovery key. Save it somewhere safe right away. Other machines get the same command plus <code>--recovery-file &lt;file&gt;</code>.</p>
+          <p class="text">Setup installs the plugin as well, so after this you just start <code>claude</code>. If you don't want a global install, <code>npx rembo@latest setup &lt;account-key&gt;</code> does the same job.</p>
+        </div>
+        <div class="step-c">
+          <div class="code">
+<pre><code>npm install -g rembo
+rembo setup &lt;account-key&gt;
+rembo doctor</code></pre>
+          </div>
+          <div class="code" aria-label="Example output of rembo doctor">
+<pre><span class="ok">✓</span> node   24.20.0
+<span class="ok">✓</span> setup  laptop → https://hub.example.net:8443
+<span class="ok">✓</span> hub    reachable, protocol 1-1 (client 1-1)
+<span class="ok">✓</span> auth   device active (2 active devices on this account)
+<span class="ok">✓</span> cert   device certificate bound on the hub (mTLS ready)
+<span class="ok">✓</span> sync   0 pending, last sync 2026-11-24T09:14:03.512Z ok
+<span class="ok">✓</span> local  /home/you/.rembo writable (linux)
+<span class="ok">✓</span> plugin rembo@rembo 0.1.0 in /home/you/.claude</pre>
+          </div>
+          <p class="code-note">If <code>rembo doctor</code> looks like this, you're done.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="sheet faq">
+    <div class="faq-head">
+      <span class="pill">FAQ</span>
+      <h2 class="h2">Before you install</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Do I need my own server?</summary>
+        <div class="faq-a"><p>Yes. Any cheap Linux VPS is enough, because the hub is one Node.js process and a SQLite file. I might offer a hosted hub later. It wouldn't be able to read your notes either, since they're encrypted before they get there.</p></div>
+      </details>
+      <details>
+        <summary>How is this different from CLAUDE.md and Claude Code's own memory?</summary>
+        <div class="faq-a"><p>Those live in one folder on one machine. rembo is for the things Claude should know outside that folder. It doesn't touch either of them, so keep using both.</p></div>
+      </details>
+      <details>
+        <summary>Does it send my conversations anywhere?</summary>
+        <div class="faq-a"><p>The automatic note-taking sends the latest exchange and your current briefing to Haiku, through the same provider your session already uses. That's the only extra request. Every decision it makes is logged in <code>~/.rembo/logs/rembo.log</code>, and <code>REMBO_AUTO=off</code> turns it off.</p><p>One more thing to know. Once Claude reads a note, your provider sees it, the same as any file Claude opens.</p></div>
+      </details>
+      <details>
+        <summary>What happens when the hub is down or I'm offline?</summary>
+        <div class="faq-a"><p>Not much. Sessions start from the files on disk and search is local. Whatever you save waits in a queue and goes out when the hub is back.</p></div>
+      </details>
+      <details>
+        <summary>What if a machine is lost or stolen?</summary>
+        <div class="faq-a"><p>Run <code>rembo device revoke</code> on another machine and the hub stops talking to the lost one. It still has the notes it had already downloaded, so disk encryption matters here like it does for everything else on that laptop. Changing the vault key after a revoke isn't built yet.</p></div>
+      </details>
+      <details>
+        <summary>What if I lose the recovery key?</summary>
+        <div class="faq-a"><p>Put it in your password manager the moment it's printed, because every new machine needs it. Machines that are already connected don't ask for it again and keep all their notes. If you lose the key and every machine, the notes can't be recovered.</p></div>
+      </details>
+      <details>
+        <summary>Can I delete something for good?</summary>
+        <div class="faq-a"><p>Yes. <code>forget</code> deletes the note and its older versions on all your machines, and the hub erases its encrypted copy. There's no undo.</p></div>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <div class="faq-a"><p>Nothing, it's MIT. You pay for the VPS. The note-taking adds one Haiku call per turn, which was around 1,500 input tokens when I measured it.</p></div>
+      </details>
+      <details>
+        <summary>Which systems does it run on?</summary>
+        <div class="faq-a"><p>I use the client on Windows 11 and the hub on Ubuntu. There's nothing native in the client, so macOS and Linux should work, but I haven't tried a Mac. If something breaks, please <a href="https://github.com/zeglin/rembo/issues">open an issue</a>.</p></div>
+      </details>
+      <details id="faq-status">
+        <summary>What's missing?</summary>
+        <div class="faq-a"><p>Quite a lot. There's no hosted hub, so you have to run a script on a server of your own before anything works. No shared vaults for teams. Search is by keyword only. You can't rotate the vault key yet, and it only works with Claude Code.</p><p>The <a href="https://github.com/zeglin/rembo/blob/main/docs/PROGRESS.md">progress log</a> lists what's been built and tested, with dates.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="sheet dots">
+    <div class="close">
+      <h2 class="h2">It's early. Try it and tell me what breaks.</h2>
+      <p class="lead">As far as I know I'm the only user so far, so bug reports, questions and complaints all help.</p>
+      <div class="hero-cta">
+        <a class="btn primary lg" href="#install">Install rembo</a>
+        <a class="btn lg" href="https://github.com/zeglin/rembo">View on GitHub</a>
+      </div>
+      <p class="mail">Write to <a href="mailto:hello@rembo.dev">hello@rembo.dev</a> or open an issue. Security reports go to the same address.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band dark">
+  <div class="sheet">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/" aria-label="rembo, home">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="20" height="4" rx="2" fill="currentColor"/><rect x="6" y="9" width="15" height="4" rx="2" fill="currentColor"/><rect x="11" y="15" width="10" height="4" rx="2" fill="#c6dc7c"/></svg>
+          rembo
+        </a>
+        <p class="foot-tag">Shared, end-to-end encrypted memory for Claude Code, on every machine you use.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Documentation</h2>
+        <ul>
+          <li><a href="https://github.com/zeglin/rembo/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+          <li><a href="https://github.com/zeglin/rembo/blob/main/docs/THREAT-MODEL.md">Threat model</a></li>
+          <li><a href="https://github.com/zeglin/rembo/tree/main/docs/decisions">Design decisions</a></li>
+          <li><a href="https://github.com/zeglin/rembo/blob/main/docs/PROGRESS.md">Progress log</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/zeglin/rembo">GitHub</a></li>
+          <li><a href="https://github.com/zeglin/rembo/issues">Issues</a></li>
+          <li><a href="https://github.com/zeglin/rembo/blob/main/LICENSE">MIT license</a></li>
+          <li><a href="mailto:hello@rembo.dev">hello@rembo.dev</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Wojciech Żeglin. rembo is an independent project and isn't affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.</span>
+      <span>No cookies and no trackers on this site.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="copy.js" defer></script>
+</body>
+</html>
