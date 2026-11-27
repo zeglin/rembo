@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rembo: one memory for every Claude Code session</title>
+<title>rembo: one memory across every Claude Code session</title>
 <meta name="description" content="rembo syncs what Claude Code learns about your work between all your machines and project folders. Open source, encrypted on your machine, synced through a small server you run yourself.">
 <link rel="canonical" href="https://rembo.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rembo.dev/">
-<meta property="og:title" content="rembo: one memory for every Claude Code session">
+<meta property="og:title" content="rembo: one memory across every Claude Code session">
 <meta property="og:description" content="Syncs what Claude Code learns about your work between your machines and project folders. Open source, end-to-end encrypted, self-hosted.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -20,10 +20,7 @@
 
 <header class="nav">
   <div class="nav-in">
-    <a class="brand" href="/" aria-label="rembo, home">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="20" height="4" rx="2" fill="currentColor"/><rect x="6" y="9" width="15" height="4" rx="2" fill="currentColor"/><rect x="11" y="15" width="10" height="4" rx="2" fill="#7d9330"/></svg>
-      rembo
-    </a>
+    <a class="brand" href="/" aria-label="rembo, home"><svg width="90.7" height="28" viewBox="0 0 694.8 214.4" fill="currentColor" aria-hidden="true"><rect width="100" height="100" rx="2"/><rect x="112" width="100" height="100" rx="2"/><rect y="112" width="100" height="100" rx="2"/><path d="M112 212V113.9H140.3V137H140.8V212ZM140.8 160.8 138.3 137.6Q141.8 125.1 149.7 118.5Q157.6 112 169.3 112Q173 112 174.7 112.8V139.7Q173.7 139.3 172 139.2Q170.3 139.1 167.8 139.1Q153.9 139.1 147.4 144Q140.8 148.9 140.8 160.8Z M230.8 213.9Q214.5 213.9 202.4 207.5Q190.3 201 183.6 189.5Q177 178 177 163Q177 147.8 183.6 136.3Q190.3 124.9 202.2 118.4Q214.1 112 229.9 112Q245.1 112 256.2 118.2Q267.4 124.3 273.5 135.3Q279.7 146.2 279.7 161Q279.7 164.1 279.5 166.7Q279.3 169.3 278.9 171.6H193.9V152.6H255.7L250.7 156Q250.7 144.1 245 138.4Q239.3 132.8 229.5 132.8Q218.2 132.8 211.9 140.5Q205.7 148.2 205.7 163.5Q205.7 178.5 211.9 185.8Q218.2 193.2 230.7 193.2Q237.6 193.2 242.6 190.8Q247.6 188.5 250.1 183.3H277.2Q272.4 197.6 260.8 205.8Q249.1 213.9 230.8 213.9Z M292.8 212V113.9H321V137H321.6V212ZM358.7 212V149.7Q358.7 142.2 354.8 138.6Q350.8 135.1 343.7 135.1Q337.6 135.1 332.5 137.9Q327.4 140.7 324.5 145.8Q321.6 150.8 321.6 157.8L319.1 135.7Q323.9 124.9 333.1 118.4Q342.2 112 355.1 112Q370.5 112 379 120.7Q387.6 129.3 387.6 142.4V212ZM424.7 212V149.7Q424.7 142.2 420.8 138.6Q416.8 135.1 409.7 135.1Q403.5 135.1 398.4 137.9Q393.3 140.7 390.5 145.8Q387.6 150.8 387.6 157.8L383.2 135.7Q388 124.9 397.5 118.4Q407 112 420.5 112Q436.4 112 445 120.9Q453.5 129.9 453.5 144.3V212Z M533 213.9Q518.9 213.9 510.2 207.4Q501.4 200.8 499.9 189.5L501.4 189.3V212H473.2V73.5H502V135.7L500.3 135.3Q502.4 124.5 511.5 118.2Q520.7 112 534.5 112Q547.8 112 557.5 118.2Q567.2 124.5 572.5 135.8Q577.8 147.2 577.8 162.6Q577.8 178.2 572.2 189.7Q566.6 201.2 556.6 207.6Q546.6 213.9 533 213.9ZM524.9 190.8Q535.1 190.8 541.4 183.5Q547.8 176.2 547.8 162.8Q547.8 149.3 541.3 142.2Q534.9 135.1 524.5 135.1Q514.5 135.1 508.1 142.3Q501.6 149.5 501.6 163Q501.6 176.4 508.1 183.6Q514.5 190.8 524.9 190.8Z M640.1 213.9Q623.9 213.9 611.7 207.5Q599.5 201 592.7 189.4Q585.8 177.8 585.8 162.6Q585.8 147.4 592.7 136Q599.5 124.7 611.7 118.3Q623.9 112 640.1 112Q656.4 112 668.6 118.3Q680.8 124.7 687.6 136Q694.3 147.4 694.3 162.6Q694.3 177.8 687.5 189.4Q680.7 201 668.4 207.5Q656.2 213.9 640.1 213.9ZM640.1 191.2Q646.8 191.2 652.3 187.8Q657.8 184.3 661 177.9Q664.3 171.4 664.3 162.4Q664.3 149.1 657.3 141.9Q650.3 134.7 640.1 134.7Q629.9 134.7 622.9 142Q615.8 149.3 615.8 162.4Q615.8 171.4 619.1 177.9Q622.4 184.3 627.9 187.8Q633.3 191.2 640.1 191.2Z"/></svg></a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#security">Security</a>
@@ -43,8 +40,8 @@
   <div class="sheet">
     <div class="hero-text">
       <a class="pill" href="#faq-status">0.1.1 pre-release, MIT license</a>
-      <h1>One memory for every Claude Code session.</h1>
-      <p class="hero-sub">rembo syncs what Claude Code learns about your work between all your machines and project folders. It's encrypted on your machine and goes through a small server you run yourself.</p>
+      <h1>One memory across every Claude Code session.</h1>
+      <p class="hero-sub"><strong>rembo</strong> syncs what Claude Code learns about your work <strong>between all your machines</strong> and project folders. It's encrypted on your machine and goes through a small server you run yourself.</p>
       <div class="hero-cta">
         <a class="btn primary lg" href="#install">Install rembo</a>
         <a class="btn lg" href="https://github.com/zeglin/rembo">View on GitHub</a>
@@ -345,12 +342,20 @@ rembo doctor</code></pre>
         <div class="faq-a"><p>Those live in one folder on one machine. rembo is for the things Claude should know outside that folder. It doesn't touch either of them, so keep using both.</p></div>
       </details>
       <details>
+        <summary>Where are my notes encrypted, and where are they plain text?</summary>
+        <div class="faq-a"><p>On the way to the hub and on the hub itself, they're always encrypted. The hub only ever gets ciphertext and never has the key.</p><p>On your machines they're plain markdown files in <code>~/.rembo</code>. A note is decrypted once, when it arrives, so reading and searching are local and fast. If a laptop goes missing, disk encryption is what protects that copy. The only other place a note can be read is your model provider, once Claude has read it in a session.</p></div>
+      </details>
+      <details>
         <summary>Does it send my conversations anywhere?</summary>
         <div class="faq-a"><p>The automatic note-taking sends the latest exchange and your current briefing to Haiku, through the same provider your session already uses. That's the only extra request. Every decision it makes is logged in <code>~/.rembo/logs/rembo.log</code>, and <code>REMBO_AUTO=off</code> turns it off.</p><p>One more thing to know. Once Claude reads a note, your provider sees it, the same as any file Claude opens.</p></div>
       </details>
       <details>
         <summary>What happens when the hub is down or I'm offline?</summary>
         <div class="faq-a"><p>Not much. Sessions start from the files on disk and search is local. Whatever you save waits in a queue and goes out when the hub is back.</p></div>
+      </details>
+      <details>
+        <summary>How often does it sync?</summary>
+        <div class="faq-a"><p>While a Claude Code session is open, about once a minute. It also syncs when a session starts, before the briefing (waiting up to three seconds), right after anything is saved or forgotten, and when the session ends. Before a search or read, if the last sync is more than 30 seconds old, it waits a moment for a fresh one.</p><p>There's no background service, so a machine with no session open doesn't sync. It catches up the next time you start <code>claude</code>. <code>/rembo sync</code> or <code>rembo sync</code> syncs right away.</p></div>
       </details>
       <details>
         <summary>What if a machine is lost or stolen?</summary>
@@ -383,8 +388,8 @@ rembo doctor</code></pre>
 <section class="band">
   <div class="sheet dots">
     <div class="close">
-      <h2 class="h2">It's early. Try it and tell me what breaks.</h2>
-      <p class="lead">As far as I know I'm the only user so far, so bug reports, questions and complaints all help.</p>
+      <h2 class="h2">Give it a try, tell me where it breaks.</h2>
+      <p class="lead">rembo is a young project, so every bug report, question and idea helps shape what comes next.</p>
       <div class="hero-cta">
         <a class="btn primary lg" href="#install">Install rembo</a>
         <a class="btn lg" href="https://github.com/zeglin/rembo">View on GitHub</a>
@@ -400,10 +405,7 @@ rembo doctor</code></pre>
   <div class="sheet">
     <div class="foot">
       <div>
-        <a class="brand" href="/" aria-label="rembo, home">
-          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="20" height="4" rx="2" fill="currentColor"/><rect x="6" y="9" width="15" height="4" rx="2" fill="currentColor"/><rect x="11" y="15" width="10" height="4" rx="2" fill="#c6dc7c"/></svg>
-          rembo
-        </a>
+        <a class="brand" href="/" aria-label="rembo, home"><svg width="90.7" height="28" viewBox="0 0 694.8 214.4" fill="currentColor" aria-hidden="true"><rect width="100" height="100" rx="2"/><rect x="112" width="100" height="100" rx="2"/><rect y="112" width="100" height="100" rx="2"/><path d="M112 212V113.9H140.3V137H140.8V212ZM140.8 160.8 138.3 137.6Q141.8 125.1 149.7 118.5Q157.6 112 169.3 112Q173 112 174.7 112.8V139.7Q173.7 139.3 172 139.2Q170.3 139.1 167.8 139.1Q153.9 139.1 147.4 144Q140.8 148.9 140.8 160.8Z M230.8 213.9Q214.5 213.9 202.4 207.5Q190.3 201 183.6 189.5Q177 178 177 163Q177 147.8 183.6 136.3Q190.3 124.9 202.2 118.4Q214.1 112 229.9 112Q245.1 112 256.2 118.2Q267.4 124.3 273.5 135.3Q279.7 146.2 279.7 161Q279.7 164.1 279.5 166.7Q279.3 169.3 278.9 171.6H193.9V152.6H255.7L250.7 156Q250.7 144.1 245 138.4Q239.3 132.8 229.5 132.8Q218.2 132.8 211.9 140.5Q205.7 148.2 205.7 163.5Q205.7 178.5 211.9 185.8Q218.2 193.2 230.7 193.2Q237.6 193.2 242.6 190.8Q247.6 188.5 250.1 183.3H277.2Q272.4 197.6 260.8 205.8Q249.1 213.9 230.8 213.9Z M292.8 212V113.9H321V137H321.6V212ZM358.7 212V149.7Q358.7 142.2 354.8 138.6Q350.8 135.1 343.7 135.1Q337.6 135.1 332.5 137.9Q327.4 140.7 324.5 145.8Q321.6 150.8 321.6 157.8L319.1 135.7Q323.9 124.9 333.1 118.4Q342.2 112 355.1 112Q370.5 112 379 120.7Q387.6 129.3 387.6 142.4V212ZM424.7 212V149.7Q424.7 142.2 420.8 138.6Q416.8 135.1 409.7 135.1Q403.5 135.1 398.4 137.9Q393.3 140.7 390.5 145.8Q387.6 150.8 387.6 157.8L383.2 135.7Q388 124.9 397.5 118.4Q407 112 420.5 112Q436.4 112 445 120.9Q453.5 129.9 453.5 144.3V212Z M533 213.9Q518.9 213.9 510.2 207.4Q501.4 200.8 499.9 189.5L501.4 189.3V212H473.2V73.5H502V135.7L500.3 135.3Q502.4 124.5 511.5 118.2Q520.7 112 534.5 112Q547.8 112 557.5 118.2Q567.2 124.5 572.5 135.8Q577.8 147.2 577.8 162.6Q577.8 178.2 572.2 189.7Q566.6 201.2 556.6 207.6Q546.6 213.9 533 213.9ZM524.9 190.8Q535.1 190.8 541.4 183.5Q547.8 176.2 547.8 162.8Q547.8 149.3 541.3 142.2Q534.9 135.1 524.5 135.1Q514.5 135.1 508.1 142.3Q501.6 149.5 501.6 163Q501.6 176.4 508.1 183.6Q514.5 190.8 524.9 190.8Z M640.1 213.9Q623.9 213.9 611.7 207.5Q599.5 201 592.7 189.4Q585.8 177.8 585.8 162.6Q585.8 147.4 592.7 136Q599.5 124.7 611.7 118.3Q623.9 112 640.1 112Q656.4 112 668.6 118.3Q680.8 124.7 687.6 136Q694.3 147.4 694.3 162.6Q694.3 177.8 687.5 189.4Q680.7 201 668.4 207.5Q656.2 213.9 640.1 213.9ZM640.1 191.2Q646.8 191.2 652.3 187.8Q657.8 184.3 661 177.9Q664.3 171.4 664.3 162.4Q664.3 149.1 657.3 141.9Q650.3 134.7 640.1 134.7Q629.9 134.7 622.9 142Q615.8 149.3 615.8 162.4Q615.8 171.4 619.1 177.9Q622.4 184.3 627.9 187.8Q633.3 191.2 640.1 191.2Z"/></svg></a>
         <p class="foot-tag">Shared, end-to-end encrypted memory for Claude Code, on every machine you use.</p>
       </div>
       <div>

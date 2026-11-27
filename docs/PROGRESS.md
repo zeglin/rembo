@@ -505,21 +505,34 @@ viewed in Chrome only (desktop and a 390 px frame).
 - Publishing is the maintainer's step, from the repository root:
   `npm publish -w packages/rembo -w packages/server` (a bare `npm publish`
   there fails, because the root package is private and has no version).
+- Published on 2026-11-27 as `latest`. Checked afterwards: both registry
+  tarballs have the same SHA-1 as the local packs and the same files, and
+  `npx rembo@latest` and `npx rembo-server@latest` print 0.1.1 from an
+  empty npm cache. The site is deployed with the 0.1.1 install command.
+- Site, same day: the headline reads "One memory across every Claude Code
+  session.", the hero sentence has two phrases in bold, and the closing
+  section now says "Give it a try, tell me where it breaks." Two new FAQ
+  entries: "Where are my notes encrypted, and where are they plain text?"
+  and "How often does it sync?" (every trigger in the answer was checked
+  against `packages/rembo/src/mcp.ts` and `hook.ts`: about once a minute
+  while a session is open, at session start before the briefing, after a
+  save or a forget, at session end, before a search or read when the last
+  sync is older than 30 seconds, and never without an open session). New
+  logo in the header and footer (three squares and the name as outlines,
+  inline SVG, no new requests) and a matching `favicon.svg`.
 
 ## Next
 
-0. After 0.1.1 is on the registry: check it from an empty npm cache, then
-   deploy the site (its install command names the 0.1.1 tarball).
-1. Watch the new snapshot in real sessions for a few days: is 1,200
+0. Watch the new snapshot in real sessions for a few days: is 1,200
    characters of overview plus ~9 entry lines the right split? Should the
    machine section (600 characters) grow?
-2. Trial on more machines.
-3. Document an off-site copy of hub backups (the install script keeps them
+1. Trial on more machines.
+2. Document an off-site copy of hub backups (the install script keeps them
    on the hub's own disk).
-4. Etap 4: native auto-memory bridge and discovery/import, if auto-capture
+3. Etap 4: native auto-memory bridge and discovery/import, if auto-capture
    and `remember` prove too thin.
-5. `rembo-server init` (ADR-0010) to replace `scripts/install-hub.sh`.
-6. Website: an `og:image`. Releases: npm provenance through a GitHub Actions
+4. `rembo-server init` (ADR-0010) to replace `scripts/install-hub.sh`.
+5. Website: an `og:image`. Releases: npm provenance through a GitHub Actions
    workflow (trusted publishing), as the threat model promises.
 
 Open questions:
