@@ -523,6 +523,17 @@ viewed in Chrome only (desktop and a 390 px frame).
 - Social preview: `site/og.png` (1200 x 630, no metadata chunks; it shows
   the headline and the build-server mock with the same made-up names as the
   page) and Open Graph / Twitter tags in the page head.
+- Analytics, same day: the page loads Google Tag Manager (`GTM-P5LG78CR`,
+  which sends to GA4 `G-KH2S53H1G7`) from the top of `<head>`, so the page
+  now has one inline script, third-party requests and cookies (`_ga`,
+  `_ga_*`); the 2026-11-26 entry describes the page before this. The footer
+  line "No cookies and no trackers on this site." now reads "This site uses
+  Google Tag Manager for analytics." The production CSP (set by the web
+  server, not in this repository) keeps `default-src 'none'` and adds the inline snippet's
+  sha256 hash and `https://*.googletagmanager.com` to `script-src`, and the
+  Google Analytics / Tag Manager hosts to `img-src` and `connect-src`.
+  Editing the inline snippet means recomputing that hash. Checked in Chrome
+  on the live page: GA4 collect requests go out, no CSP violations.
 
 ## Next
 
@@ -539,6 +550,9 @@ viewed in Chrome only (desktop and a 390 px frame).
    workflow (trusted publishing), as the threat model promises.
 
 Open questions:
+- Site analytics and consent: GA4 sets its cookies on the first visit and
+  the page has no consent banner. EU visitors normally have to agree first
+  (a banner, or Consent Mode with analytics storage denied by default).
 - Secret guard: `password-assignment` also refuses prose such as "plaintext
   password: rotate it" (any 6+ characters after the colon). Left strict on
   purpose (a plain word can be a real weak password); say in the refusal
