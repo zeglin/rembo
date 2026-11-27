@@ -534,6 +534,14 @@ viewed in Chrome only (desktop and a 390 px frame).
   Google Analytics / Tag Manager hosts to `img-src` and `connect-src`.
   Editing the inline snippet means recomputing that hash. Checked in Chrome
   on the live page: GA4 collect requests go out, no CSP violations.
+- Link-preview and search hygiene, same day (the six points a preview
+  checker listed): `favicon.ico` (16, 32 and 48 px), `favicon-32x32.png`,
+  `apple-touch-icon.png` (180 px, full square), `icon-192.png` and
+  `icon-512.png`, all rendered from `favicon.svg`; `site.webmanifest`;
+  the meta description cut from 186 to 155 characters; `twitter:site` and
+  `twitter:creator`; JSON-LD of type SoftwareApplication (a data block,
+  not an executed script). The manifest needs `manifest-src 'self'` in the
+  production CSP.
 
 ## Next
 
