@@ -67,7 +67,7 @@ logs/  backup/
 | piece | API stability | job |
 | --- | --- | --- |
 | MCP server `rembo` | open standard | `search`, `read` (entry id, or a page: `index`, `projects/<slug>`, …), `list`, `remember`, `forget`; push after writes, pull every 60 s and before stale searches; `instructions` with usage rules |
-| SessionStart hook | documented | snapshot (≤ 8000 chars) from local copy, spawn detached sync |
+| SessionStart hook | documented | spawn detached sync and wait for it (3 s cap), then snapshot (≤ 8000 chars) from local copy |
 | SessionEnd hook | documented | spawn detached sync (1.5 s budget) |
 | mod | early access | `/rembo …` without model turns, "Rembo Mode On/Off" line, toasts, off enforcement; version-guarded |
 
@@ -77,8 +77,9 @@ logs/  backup/
   first device: create vault key + recovery key, upload keyring; next device:
   ask for recovery key, unwrap keyring -> install app + marketplace + plugin
   -> discovery/import -> write/sync/read self-test -> summary.
-- **Session start**: resolve project from `cwd`, emit the wrapped snapshot,
-  spawn `rembo sync`. No network on this path.
+- **Session start**: spawn `rembo sync` and wait for it to end, 3 s at most
+  (the sync runs on in its own process if it needs longer), then resolve the
+  project from `cwd` and emit the wrapped snapshot from the local copy.
 - **Recall**: `search` -> quick pull if stale -> in-memory scoring -> hits
   with id, path, device, date -> `read`.
 - **Store**: `remember` -> secret guard -> new entry -> local file + outbox ->
@@ -102,7 +103,7 @@ existing proxy in domain mode (ADR-0003, 0010).
 
 ## Performance budgets (measured in Etap 2)
 
-SessionStart < 300 ms · `search` < 200 ms at 10,000 entries · hub down: no
+SessionStart snapshot < 300 ms, plus the wait for the sync (3 s cap) · `search` < 200 ms at 10,000 entries · hub down: no
 effect on the session, writes queued.
 
 ## Not in this round

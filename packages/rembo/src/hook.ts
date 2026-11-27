@@ -27,8 +27,14 @@ export async function log(home: string, line: string): Promise<void> {
   }
 }
 
-/** Starts `rembo sync` detached: the hook returns at once and the sync outlives it. */
-export function spawnSync(ctx: HookContext): void {
+/** How long SessionStart waits for the sync before it builds the snapshot from what is on disk. */
+const START_SYNC_MS = 3000;
+
+/**
+ * Starts `rembo sync` detached, so the sync outlives the hook. Resolves when
+ * the sync has ended or after `waitMs`, whichever comes first.
+ */
+export function spawnSync(ctx: HookContext, waitMs = 0): Promise<void> {
   const child = spawn(process.execPath, [ctx.cliPath, 'sync', '--home', ctx.home], {
     detached: true,
     stdio: 'ignore',
@@ -36,8 +42,14 @@ export function spawnSync(ctx: HookContext): void {
     env: ctx.env,
     cwd: ctx.home, // not the project folder: Windows cannot delete or rename a running process's working folder
   });
-  child.on('error', (e) => void log(ctx.home, `hook: cannot start sync: ${e.message}`));
   child.unref();
+  return new Promise((resolve) => {
+    // Not unref'd: while the hook waits, this timer is all that keeps the process alive.
+    const timer = setTimeout(resolve, waitMs);
+    const done = () => (clearTimeout(timer), resolve());
+    child.on('exit', done);
+    child.on('error', (e) => (void log(ctx.home, `hook: cannot start sync: ${e.message}`), done()));
+  });
 }
 
 /** Off for this session (REMBO=off) or by default (rembo off), unless REMBO=on. */
@@ -68,12 +80,13 @@ export async function runHook(event: string, stdin: string, ctx: HookContext): P
   try {
     if (isOff(client, ctx.env)) return '';
     if (event === 'session-end') {
-      spawnSync(ctx);
+      void spawnSync(ctx);
       return '';
     }
     if (event !== 'session-start') return '';
+    // Sync first, so the snapshot holds what other machines saved while this one had no session open.
+    await spawnSync(ctx, START_SYNC_MS);
     const snapshot = await buildSnapshot(client, input.cwd ?? process.cwd());
-    spawnSync(ctx);
     return JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: snapshot } });
   } catch (e) {
     await log(ctx.home, `hook ${event}: ${(e as Error).stack ?? String(e)}`);

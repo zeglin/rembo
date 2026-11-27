@@ -473,18 +473,43 @@ re-run end to end on a fresh server (the download half of the hub's four
 commands was: both files arrive and match the repository); the page was
 viewed in Chrome only (desktop and a 390 px frame).
 
+## 2026-11-27 — Session start syncs before the briefing
+
+- Before: the SessionStart hook built the snapshot from disk and only then
+  started the sync. A machine that had had no session open for a while gave
+  its first new session a snapshot as old as its last sync; notes saved on
+  other machines in the meantime were reachable through the tools, but
+  missing from the snapshot itself.
+- Now: the hook starts the detached `rembo sync` first and waits for it to
+  end, 3 seconds at most, then builds the snapshot. The sync still runs in
+  its own process, so a slow one is not cut off: the hook stops waiting and
+  answers from disk, and the sync finishes on its own (in-process, a timeout
+  would kill it while it holds the vault lock). With the hub down or
+  unreachable the session starts as before, at worst 3 seconds later.
+- Tests (`test/plugin.test.ts`): a note saved on a second device is in the
+  first device's snapshot at session start; with a hub that accepts the
+  connection and never answers, the hook still answers from disk within its
+  cap. Measured against a local hub: about 175 ms for the whole hook (sync
+  included), small vault.
+- Not released: npm still serves 0.1.0, which has the old order. The site
+  describes 0.1.0 ("It's read from disk, so there's no waiting on the
+  network", 136 ms) and was left as it is; that sentence must change when
+  this ships.
+
 ## Next
 
-0. Watch the new snapshot in real sessions for a few days: is 1,200
+0. Release 0.1.1 with the session-start change and update the site's
+   "New sessions get briefed" paragraph in the same step.
+1. Watch the new snapshot in real sessions for a few days: is 1,200
    characters of overview plus ~9 entry lines the right split? Should the
    machine section (600 characters) grow?
-1. Trial on more machines.
-2. Document an off-site copy of hub backups (the install script keeps them
+2. Trial on more machines.
+3. Document an off-site copy of hub backups (the install script keeps them
    on the hub's own disk).
-3. Etap 4: native auto-memory bridge and discovery/import, if auto-capture
+4. Etap 4: native auto-memory bridge and discovery/import, if auto-capture
    and `remember` prove too thin.
-4. `rembo-server init` (ADR-0010) to replace `scripts/install-hub.sh`.
-5. Website: an `og:image`. Releases: npm provenance through a GitHub Actions
+5. `rembo-server init` (ADR-0010) to replace `scripts/install-hub.sh`.
+6. Website: an `og:image`. Releases: npm provenance through a GitHub Actions
    workflow (trusted publishing), as the threat model promises.
 
 Open questions:

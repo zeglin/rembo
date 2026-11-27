@@ -20,7 +20,7 @@ calls it:
 | layer | adapter | job | if it breaks |
 | --- | --- | --- | --- |
 | 1 (any MCP client) | MCP stdio server | tools `search`, `read`, `list`, `remember`, `forget`; `instructions` with short usage rules | — (core path) |
-| 2 (Claude Code) | 2 classic hooks, exec form | SessionStart: inject snapshot + spawn sync; SessionEnd: spawn sync | MCP still works; no automatic snapshot |
+| 2 (Claude Code) | 2 classic hooks, exec form | SessionStart: spawn sync, wait briefly, inject snapshot; SessionEnd: spawn sync | MCP still works; no automatic snapshot |
 | 3 (Claude Code >= 2.1.287) | mod (one file) | `/rembo`, status line, toasts, off enforcement | memory works; `REMBO=off` for control |
 
 - The MCP server reads `clientInfo.name` at initialization: in Claude Code the

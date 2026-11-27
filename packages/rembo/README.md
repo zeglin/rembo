@@ -39,8 +39,9 @@ Setup installs the Claude Code plugin as well, so after that you just start
 - After each turn, a small model on your own Claude provider (Haiku) decides
   whether something worth keeping was said, and saves it as a short note.
   `REMBO_AUTO=off` turns that off.
-- When a session starts, a hook gives Claude a briefing from the local copy:
-  this project, this machine, your preferences, one line per other project.
+- When a session starts, a hook syncs (it waits 3 seconds at most) and gives
+  Claude a briefing from the local copy: this project, this machine, your
+  preferences, one line per other project.
 - Every machine keeps all notes as markdown in `~/.rembo`, so it works
   offline. New notes queue up and sync later.
 - Claude gets five tools (`search`, `read`, `list`, `remember`, `forget`);

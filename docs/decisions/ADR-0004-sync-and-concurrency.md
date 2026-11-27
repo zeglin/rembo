@@ -64,7 +64,10 @@ insert transaction (`BEGIN IMMEDIATE`), strictly increasing per vault.
   an authentic one this version cannot parse is deferred, never skipped. A
   refused op never blocks the queue, and push errors other than auth or
   network do not stop the pull.
-- **Triggers (no daemon):** SessionStart spawns a detached `rembo sync`; the
+- **Triggers (no daemon):** SessionStart spawns a detached `rembo sync` and
+  waits up to 3 s for it before it builds the snapshot (since 2026-11-27;
+  before that the snapshot came first and could miss what other machines had
+  saved since this one last had a session open); the
   MCP server (alive for the whole session) pushes after each write, pulls
   every 60 s, and does a quick pull (<= 1.5 s budget) before `search` when the
   last pull is older than 30 s; SessionEnd spawns a detached sync;

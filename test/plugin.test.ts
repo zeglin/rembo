@@ -168,17 +168,42 @@ describe('session snapshot', () => {
 });
 
 describe('hooks', () => {
-  test('SessionStart answers with the snapshot fast and starts a background sync', async () => {
+  test('SessionStart syncs first, so the snapshot holds what another machine just saved', async () => {
+    await b.sync();
+    await b.remember({ title: 'Demo release notes go to the wiki', scope: 'project:demo', type: 'howto' });
+    await b.sync();
     const before = (await a.lastSync())?.at;
     const r = await run(['hook', 'session-start', '--home', home('a')], { stdin: JSON.stringify({ cwd: project, source: 'startup' }) });
     expect(r.code).toBe(0);
     const out = JSON.parse(r.stdout) as { hookSpecificOutput: { hookEventName: string; additionalContext: string } };
     expect(out.hookSpecificOutput.hookEventName).toBe('SessionStart');
     expect(out.hookSpecificOutput.additionalContext).toContain('## This project (demo)');
-    expect(r.ms).toBeLessThan(1500);
-    for (let i = 0; i < 100 && (await a.lastSync())?.at === before; i++) await new Promise((res) => setTimeout(res, 100));
+    expect(out.hookSpecificOutput.additionalContext).toContain('Demo release notes go to the wiki');
     expect((await a.lastSync())?.at).not.toBe(before);
+    expect(r.ms).toBeLessThan(4000); // the wait is capped at 3 s
   });
+
+  test('SessionStart still answers from disk, within its cap, when the hub does not respond', async () => {
+    // A server that accepts connections and never answers: the worst case for the wait.
+    const { createServer } = await import('node:net');
+    const silent = createServer(() => undefined).listen(0, '127.0.0.1');
+    await new Promise((res) => silent.once('listening', res));
+    const stuck = home('stuck');
+    await fs.cp(home('a'), stuck, { recursive: true });
+    const cfgFile = path.join(stuck, 'config.json');
+    const cfg = JSON.parse(await fs.readFile(cfgFile, 'utf8')) as { hub: { url: string } };
+    cfg.hub.url = `https://127.0.0.1:${(silent.address() as { port: number }).port}`;
+    await fs.writeFile(cfgFile, JSON.stringify(cfg));
+    try {
+      const r = await run(['hook', 'session-start', '--home', stuck], { stdin: JSON.stringify({ cwd: project }) });
+      expect(r.code).toBe(0);
+      expect(r.stdout).toContain('## This project (demo)');
+      expect(r.ms).toBeGreaterThan(2500);
+      expect(r.ms).toBeLessThan(6000);
+    } finally {
+      silent.close();
+    }
+  }, 30_000);
 
   test('hooks stay silent when rembo is off or not set up, and never fail', async () => {
     const off = await run(['hook', 'session-start', '--home', home('a')], { stdin: '{}', env: cleanEnv({ REMBO: 'off' }) });
