@@ -42,7 +42,7 @@
 <section class="band hero">
   <div class="sheet">
     <div class="hero-text">
-      <a class="pill" href="#faq-status">0.1.0 pre-release, MIT license</a>
+      <a class="pill" href="#faq-status">0.1.1 pre-release, MIT license</a>
       <h1>One memory for every Claude Code session.</h1>
       <p class="hero-sub">rembo syncs what Claude Code learns about your work between all your machines and project folders. It's encrypted on your machine and goes through a small server you run yourself.</p>
       <div class="hero-cta">
@@ -143,7 +143,7 @@ Staging lives on the build server. Deploy with
     <div class="row">
       <div class="row-t">
         <h3 class="h3">New sessions get briefed</h3>
-        <p class="text">When you start <code>claude</code>, a hook hands it a briefing before you type anything. It covers the project you're in, the machine you're on, your preferences, and one line for each of your other projects. It's read from disk, so there's no waiting on the network. With 1,000 notes it takes about 136&nbsp;ms.</p>
+        <p class="text">When you start <code>claude</code>, a hook hands it a briefing before you type anything. It covers the project you're in, the machine you're on, your preferences, and one line for each of your other projects. Before that it asks the hub for anything new and waits up to three seconds. If the hub is slow or you're offline, the briefing comes from what's already on disk.</p>
         <p class="text">The briefing is capped at 8,000 characters however much you've saved. When Claude needs more, it opens the project's page and then single notes. The three boxes show that path.</p>
       </div>
       <div class="row-m dots">
@@ -294,7 +294,7 @@ Staging lives on the build server. Deploy with
           <div class="code">
 <pre><code><span class="c"># on the server</span>
 curl -fsSLO https://raw.githubusercontent.com/zeglin/rembo/main/scripts/install-hub.sh
-curl -fsSL https://registry.npmjs.org/rembo-server/-/rembo-server-0.1.0.tgz | tar xz
+curl -fsSL https://registry.npmjs.org/rembo-server/-/rembo-server-0.1.1.tgz | tar xz
 sudo sh install-hub.sh &lt;public-address&gt; &lt;port&gt; package/dist/cli.js
 sudo rembo-server key create --url https://&lt;public-address&gt;:&lt;port&gt;</code></pre>
           </div>
@@ -320,7 +320,7 @@ rembo doctor</code></pre>
 <span class="ok">✓</span> cert   device certificate bound on the hub (mTLS ready)
 <span class="ok">✓</span> sync   0 pending, last sync 2026-11-24T09:14:03.512Z ok
 <span class="ok">✓</span> local  /home/you/.rembo writable (linux)
-<span class="ok">✓</span> plugin rembo@rembo 0.1.0 in /home/you/.claude</pre>
+<span class="ok">✓</span> plugin rembo@rembo 0.1.1 in /home/you/.claude</pre>
           </div>
           <p class="code-note">If <code>rembo doctor</code> looks like this, you're done.</p>
         </div>

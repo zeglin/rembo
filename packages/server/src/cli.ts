@@ -8,7 +8,7 @@ import { HubDb } from './db.ts';
 import { startHub, tlsPaths, type HubMode } from './hub.ts';
 import { createSelfSignedCert, enrolIdentity, identityPin } from '../../core/src/x509.ts';
 
-export const SERVER_VERSION = '0.1.0';
+export const SERVER_VERSION = '0.1.1';
 
 const HELP = `rembo-server ${SERVER_VERSION} — self-hosted hub for rembo
 

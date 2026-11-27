@@ -491,15 +491,25 @@ viewed in Chrome only (desktop and a 390 px frame).
   connection and never answers, the hook still answers from disk within its
   cap. Measured against a local hub: about 175 ms for the whole hook (sync
   included), small vault.
-- Not released: npm still serves 0.1.0, which has the old order. The site
-  describes 0.1.0 ("It's read from disk, so there's no waiting on the
-  network", 136 ms) and was left as it is; that sentence must change when
-  this ships.
+- Version 0.1.1 prepared for this change: the three package manifests, the
+  plugin manifest, `CLIENT_VERSION`, `SERVER_VERSION`, the lockfile, the
+  pinned `rembo-server-0.1.1.tgz` URL (site and both READMEs) and the e2e
+  test. The site's "New sessions get briefed" paragraph now says that the
+  hook asks the hub first and waits up to three seconds; the 136 ms figure
+  (measured for the old order) is gone from the page. Fresh build;
+  `npm test` 75 passed, 4 skipped (mTLS tests under antivirus HTTPS
+  scanning); typecheck clean; `claude plugin test` 11 passed. Packed
+  tarballs: `rembo-0.1.1.tgz` 43.8 kB, 9 files; `rembo-server-0.1.1.tgz`
+  16.7 kB, 5 files; same file lists as 0.1.0, scanned for local paths, names
+  and addresses, both print 0.1.1.
+- Publishing is the maintainer's step, from the repository root:
+  `npm publish -w packages/rembo -w packages/server` (a bare `npm publish`
+  there fails, because the root package is private and has no version).
 
 ## Next
 
-0. Release 0.1.1 with the session-start change and update the site's
-   "New sessions get briefed" paragraph in the same step.
+0. After 0.1.1 is on the registry: check it from an empty npm cache, then
+   deploy the site (its install command names the 0.1.1 tarball).
 1. Watch the new snapshot in real sessions for a few days: is 1,200
    characters of overview plus ~9 entry lines the right split? Should the
    machine section (600 characters) grow?

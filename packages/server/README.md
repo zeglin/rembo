@@ -14,7 +14,7 @@ service, a self-signed certificate that clients pin, and a daily backup.
 
 ```
 curl -fsSLO https://raw.githubusercontent.com/zeglin/rembo/main/scripts/install-hub.sh
-curl -fsSL https://registry.npmjs.org/rembo-server/-/rembo-server-0.1.0.tgz | tar xz
+curl -fsSL https://registry.npmjs.org/rembo-server/-/rembo-server-0.1.1.tgz | tar xz
 sudo sh install-hub.sh <public-address> <port> package/dist/cli.js
 sudo rembo-server key create --url https://<public-address>:<port>
 ```

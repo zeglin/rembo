@@ -3,7 +3,7 @@
 Shared, end-to-end encrypted memory for every Claude Code session on every
 machine you use.
 
-> **Status: pre-release (0.1.0), in a first real trial.** The core, the
+> **Status: pre-release (0.1.1), in a first real trial.** The core, the
 > self-hosted hub, the `rembo` CLI and the Claude Code plugin work and are
 > tested. On npm as [`rembo`](https://www.npmjs.com/package/rembo) and
 > [`rembo-server`](https://www.npmjs.com/package/rembo-server). Site:
@@ -36,7 +36,7 @@ the script under `/opt/rembo`). On the server:
 
 ```
 curl -fsSLO https://raw.githubusercontent.com/zeglin/rembo/main/scripts/install-hub.sh
-curl -fsSL https://registry.npmjs.org/rembo-server/-/rembo-server-0.1.0.tgz | tar xz
+curl -fsSL https://registry.npmjs.org/rembo-server/-/rembo-server-0.1.1.tgz | tar xz
 sudo sh install-hub.sh <public-address> <port> package/dist/cli.js
 sudo rembo-server key create --url https://<public-address>:<port>
 ```

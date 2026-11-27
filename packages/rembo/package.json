@@ -1,6 +1,6 @@
 {
   "name": "rembo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared, end-to-end encrypted memory for every Claude Code session on every machine",
   "keywords": ["claude-code", "claude", "memory", "mcp", "end-to-end-encryption", "self-hosted", "sync"],
   "homepage": "https://rembo.dev",

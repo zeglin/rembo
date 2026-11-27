@@ -48,7 +48,7 @@ import { LocalVault, type PendingOp } from './store.ts';
 import { liveEntries } from './views.ts';
 
 export const DEFAULT_CLOUD_URL = 'https://hub.rembo.dev';
-export const CLIENT_VERSION = '0.1.0';
+export const CLIENT_VERSION = '0.1.1';
 
 export interface ClientConfig {
   v: 1;

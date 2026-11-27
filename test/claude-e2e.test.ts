@@ -70,19 +70,19 @@ describe.skipIf(!claude)('Claude Code end to end (isolated profile)', () => {
     hub.db.addAccountKey(account, keyId, hashSecret(secret));
     const setup = await rembo(['setup', encodeAccountKey({ keyId, secret, hub: hub.url }), '--name', 'e2e-box']);
     expect(setup.out).toContain('RK-');
-    expect(setup.out).toContain('rembo@rembo 0.1.0 installed');
+    expect(setup.out).toContain('rembo@rembo 0.1.1 installed');
     expect(setup.code).toBe(0);
     expect((await rembo(['remember', 'E2E marker fact for the session', '--type', 'howto'], project)).code).toBe(0);
 
     const listed = JSON.parse((await runClaude(cc, ['plugin', 'list', '--json'], env)).stdout) as { id: string; enabled: boolean; version: string }[];
-    expect(listed.find((p) => p.id === 'rembo@rembo')).toMatchObject({ enabled: true, version: '0.1.0' });
-    expect((await runClaude(cc, ['plugin', 'validate', path.join(rhome, 'app', '0.1.0')], env)).code).toBe(0);
+    expect(listed.find((p) => p.id === 'rembo@rembo')).toMatchObject({ enabled: true, version: '0.1.1' });
+    expect((await runClaude(cc, ['plugin', 'validate', path.join(rhome, 'app', '0.1.1')], env)).code).toBe(0);
     expect((await rembo(['install'])).out).toContain('installed'); // idempotent
     // Claude Code runs the plugin from its cache: a rebuilt copy of the same version must replace what is cached there.
-    const cached = path.join(cfg, 'plugins', 'cache', 'rembo', 'rembo', '0.1.0', 'cli.js');
+    const cached = path.join(cfg, 'plugins', 'cache', 'rembo', 'rembo', '0.1.1', 'cli.js');
     await fs.appendFile(cached, '\n// stale build');
     expect((await rembo(['install'])).out).toContain('installed');
-    expect((await fs.readFile(cached)).equals(await fs.readFile(path.join(rhome, 'app', '0.1.0', 'cli.js')))).toBe(true);
+    expect((await fs.readFile(cached)).equals(await fs.readFile(path.join(rhome, 'app', '0.1.1', 'cli.js')))).toBe(true);
     // A marketplace left by another rembo home that is gone is replaced; the session below must read this home again.
     const oldHome = path.join(root, 'old-home');
     await fs.cp(rhome, oldHome, { recursive: true });
