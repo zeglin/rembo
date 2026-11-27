@@ -520,6 +520,9 @@ viewed in Chrome only (desktop and a 390 px frame).
   sync is older than 30 seconds, and never without an open session). New
   logo in the header and footer (three squares and the name as outlines,
   inline SVG, no new requests) and a matching `favicon.svg`.
+- Social preview: `site/og.png` (1200 x 630, no metadata chunks; it shows
+  the headline and the build-server mock with the same made-up names as the
+  page) and Open Graph / Twitter tags in the page head.
 
 ## Next
 
@@ -532,7 +535,7 @@ viewed in Chrome only (desktop and a 390 px frame).
 3. Etap 4: native auto-memory bridge and discovery/import, if auto-capture
    and `remember` prove too thin.
 4. `rembo-server init` (ADR-0010) to replace `scripts/install-hub.sh`.
-5. Website: an `og:image`. Releases: npm provenance through a GitHub Actions
+5. Releases: npm provenance through a GitHub Actions
    workflow (trusted publishing), as the threat model promises.
 
 Open questions:
